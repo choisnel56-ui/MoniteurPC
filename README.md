@@ -28,7 +28,7 @@ Widget de bureau pour Windows qui affiche en direct l'état du PC : température
 1. Téléchargez `MoniteurPC-Setup-x.y.z.exe` dans la page **Releases** du dépôt.
 2. Vérifiez si vous le souhaitez son empreinte SHA-256, indiquée dans la release :
    ```powershell
-   Get-FileHash .\MoniteurPC-Setup-1.0.0.exe -Algorithm SHA256
+   Get-FileHash .\MoniteurPC-Setup-1.0.1.exe -Algorithm SHA256
    ```
 3. Lancez l'installateur. Options proposées :
    - raccourci sur le Bureau ;
