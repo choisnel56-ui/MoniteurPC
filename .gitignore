@@ -1,0 +1,11 @@
+# Compilation .NET
+bin/
+obj/
+publish/
+*.user
+.vs/
+
+# Installateur : fichiers générés et redistribuables (publiés à part, en « release »)
+installer/Output/
+installer/app/
+installer/redist/

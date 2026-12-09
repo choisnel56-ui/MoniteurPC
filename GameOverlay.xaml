@@ -1,0 +1,117 @@
+<Window x:Class="MoniteurPC.GameOverlay"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Moniteur PC · Jeu" Width="236" SizeToContent="Height"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ResizeMode="NoResize" ShowInTaskbar="False" Topmost="True" ShowActivated="False" Focusable="False"
+        FontFamily="Segoe UI Variable Text, Segoe UI" TextOptions.TextFormattingMode="Display"
+        MouseLeftButtonDown="OnDrag">
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="Muted" Color="#9A8E90"/>
+        <SolidColorBrush x:Key="Text" Color="#F3EDED"/>
+        <Style x:Key="Label" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+            <Setter Property="FontSize" Value="10.5"/>
+        </Style>
+        <Style x:Key="Num" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource Text}"/>
+            <Setter Property="FontFamily" Value="Bahnschrift"/>
+            <Setter Property="FontStretch" Value="SemiCondensed"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Typography.NumeralAlignment" Value="Tabular"/>
+        </Style>
+    </Window.Resources>
+
+    <Border CornerRadius="6" Background="#C80C0A0B" BorderBrush="#99E3242B" BorderThickness="1" Padding="12,9,12,10" Margin="8">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="16" ShadowDepth="0" Opacity="0.5" Color="#E3242B"/>
+        </Border.Effect>
+        <Border.ContextMenu>
+            <ContextMenu>
+                <MenuItem Header="Remettre les moyennes à zéro" Click="OnReset"/>
+                <MenuItem Header="Masquer jusqu'au prochain jeu" Click="OnHide"/>
+            </ContextMenu>
+        </Border.ContextMenu>
+
+        <StackPanel>
+            <!-- Jeu + durée -->
+            <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <TextBlock x:Name="GameName" Text="Jeu" Foreground="#E3242B" FontFamily="Bahnschrift" FontStretch="SemiCondensed"
+                           FontWeight="SemiBold" FontSize="12.5" TextTrimming="CharacterEllipsis" Margin="0,0,8,0">
+                    <TextBlock.Effect><DropShadowEffect BlurRadius="8" ShadowDepth="0" Opacity="0.9" Color="#E3242B"/></TextBlock.Effect>
+                </TextBlock>
+                <TextBlock x:Name="Elapsed" Grid.Column="1" Text="0:00" Style="{StaticResource Label}" VerticalAlignment="Center"
+                           Typography.NumeralAlignment="Tabular"/>
+            </Grid>
+
+            <!-- FPS en grand -->
+            <Grid Margin="0,4,0,0">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom">
+                    <TextBlock x:Name="Fps" Text="—" Style="{StaticResource Num}" FontSize="38" Margin="0,-6,4,-4"/>
+                    <TextBlock Text="FPS" Style="{StaticResource Label}" FontSize="11" VerticalAlignment="Bottom" Margin="0,0,0,3"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+                    <TextBlock x:Name="FrameTime" Text="— ms" Style="{StaticResource Label}" HorizontalAlignment="Right"
+                               ToolTip="Temps moyen entre deux images sur la dernière seconde"/>
+                    <TextBlock x:Name="Api" Text="" Style="{StaticResource Label}" HorizontalAlignment="Right"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Courbe des FPS (60 dernières secondes) -->
+            <Border Height="34" Margin="0,6,0,6" CornerRadius="3" Background="#14E3242B" ClipToBounds="True"
+                    ToolTip="FPS des 60 dernières secondes">
+                <Grid>
+                    <Polyline x:Name="FpsLine" Stroke="#E3242B" StrokeThickness="1.5" StrokeLineJoin="Round">
+                        <Polyline.Effect><DropShadowEffect BlurRadius="6" ShadowDepth="0" Opacity="0.8" Color="#E3242B"/></Polyline.Effect>
+                    </Polyline>
+                    <TextBlock x:Name="ScaleMax" Style="{StaticResource Label}" FontSize="9" Margin="4,1" Opacity="0.7"/>
+                </Grid>
+            </Border>
+
+            <UniformGrid Columns="3">
+                <StackPanel ToolTip="Moyenne depuis le début de la partie">
+                    <TextBlock Text="Moyenne" Style="{StaticResource Label}"/>
+                    <TextBlock x:Name="Avg" Text="—" Style="{StaticResource Num}"/>
+                </StackPanel>
+                <StackPanel ToolTip="FPS des 1 % d'images les plus lentes (30 dernières secondes) : mesure les saccades">
+                    <TextBlock Text="1 % bas" Style="{StaticResource Label}"/>
+                    <TextBlock x:Name="Low1" Text="—" Style="{StaticResource Num}"/>
+                </StackPanel>
+                <StackPanel ToolTip="Plus bas FPS mesuré sur une seconde depuis le début de la partie">
+                    <TextBlock Text="Minimum" Style="{StaticResource Label}"/>
+                    <TextBlock x:Name="Min" Text="—" Style="{StaticResource Num}"/>
+                </StackPanel>
+            </UniformGrid>
+
+            <Border Height="1" Background="#33E3242B" Margin="0,8"/>
+
+            <!-- Consommation -->
+            <UniformGrid Columns="3">
+                <StackPanel>
+                    <TextBlock Text="Processeur" Style="{StaticResource Label}"/>
+                    <TextBlock x:Name="CpuW" Text="—" Style="{StaticResource Num}"/>
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Text="Carte graph." Style="{StaticResource Label}"/>
+                    <TextBlock x:Name="GpuW" Text="—" Style="{StaticResource Num}"/>
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Text="Total" Style="{StaticResource Label}"/>
+                    <TextBlock x:Name="TotalW" Text="—" Style="{StaticResource Num}" Foreground="#FFB347"/>
+                </StackPanel>
+            </UniformGrid>
+
+            <Grid Margin="0,6,0,0">
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <TextBlock x:Name="Efficiency" Text="— FPS/W" Style="{StaticResource Label}"
+                           ToolTip="Images par seconde pour chaque watt consommé (processeur + carte graphique) : plus c'est haut, plus le jeu est efficace"/>
+                <TextBlock x:Name="Energy" Grid.Column="1" Text="0 Wh" Style="{StaticResource Label}"
+                           ToolTip="Énergie consommée par le processeur et la carte graphique depuis le début de la partie"/>
+            </Grid>
+        </StackPanel>
+    </Border>
+</Window>
