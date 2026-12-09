@@ -3,7 +3,7 @@
 ; Prérequis :  dotnet publish ..\MoniteurPC.csproj -c Release -r win-x64 --self-contained true -o app
 
 #define AppName "Moniteur PC"
-#define AppVersion "1.0.0"
+#define AppVersion "1.0.1"
 #define AppExe "MoniteurPC.exe"
 #define TaskName "MoniteurPC"
 

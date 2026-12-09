@@ -58,7 +58,7 @@ Options en ligne de commande, pour le diagnostic :
 Prérequis : le [SDK .NET 10](https://dotnet.microsoft.com/download).
 
 ```powershell
-dotnet publish -c Release -r win-x64 --self-contained -o publish
+dotnet publish -c Release -r win-x64 --self-contained -o installer/app -p:DebugType=none -p:DebugSymbols=false
 ```
 
 L'installateur se construit avec [Inno Setup](https://jrsoftware.org/isinfo.php) à partir de `installer/MoniteurPC.iss`. Le script attend :
