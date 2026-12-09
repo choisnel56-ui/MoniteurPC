@@ -1,4 +1,4 @@
-; Installateur de Moniteur PC (Inno Setup 6)
+﻿; Installateur de Moniteur PC (Inno Setup 6)
 ; Compiler :  "%LOCALAPPDATA%\Programs\Inno Setup 6\ISCC.exe" MoniteurPC.iss
 ; Prérequis :  dotnet publish ..\MoniteurPC.csproj -c Release -r win-x64 --self-contained true -o app
 
@@ -40,6 +40,8 @@ Name: "pawnio"; Description: "Installer le pilote PawnIO 2.2.0 (nécessaire pour
 
 [Files]
 Source: "app\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "..\LICENSE"; DestDir: "{app}"; DestName: "LICENSE.txt"
+Source: "..\THIRD-PARTY-NOTICES.md"; DestDir: "{app}"; DestName: "THIRD-PARTY-NOTICES.txt"
 Source: "redist\PawnIO_setup.exe"; DestDir: "{tmp}"; Flags: deleteafterinstall; Tasks: pawnio
 
 [Icons]

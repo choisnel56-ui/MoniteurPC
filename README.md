@@ -20,7 +20,7 @@ Widget de bureau pour Windows qui affiche en direct l'état du PC : température
 
 - Windows 10 ou 11, 64 bits.
 - Droits administrateur : ils sont nécessaires pour lire les capteurs, compter les FPS et libérer la mémoire.
-- Le pilote **PawnIO** pour la température et la puissance du processeur. L'installateur propose de l'installer.
+- Le pilote **PawnIO** pour la température et la puissance du processeur. L'installateur propose de l'installer. PawnIO est un programme séparé, sous licence GPL : voir [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 - Puissance des cartes NVIDIA : elle est lue directement dans le pilote (`nvml.dll`) quand les capteurs ne la donnent pas.
 
 ## Installation
