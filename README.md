@@ -71,3 +71,7 @@ L'installateur se construit avec [Inno Setup](https://jrsoftware.org/isinfo.php)
 - [LibreHardwareMonitorLib](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor) pour les capteurs
 - [Microsoft.Diagnostics.Tracing.TraceEvent](https://www.nuget.org/packages/Microsoft.Diagnostics.Tracing.TraceEvent) pour les FPS (ETW)
 - Inno Setup pour l'installateur
+
+## Licence
+
+Distribué sous licence [MIT](LICENSE) : vous pouvez utiliser, copier, modifier et redistribuer ce code librement, à condition de conserver la mention de copyright et le texte de la licence. Le logiciel est fourni « tel quel », sans garantie.
