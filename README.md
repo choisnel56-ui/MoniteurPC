@@ -37,6 +37,8 @@ Widget de bureau pour Windows qui affiche en direct l'état du PC : température
 
 L'installateur contient sa propre version de .NET : il n'y a rien d'autre à installer. Il n'est pas signé numériquement, donc Windows SmartScreen peut afficher un avertissement au premier lancement.
 
+![Options de l'installateur](docs/screenshots/installation/options.png)
+
 ## Utilisation
 
 - Le widget reste sur le Bureau. L'épingle le garde au premier plan, le tiret le réduit et la croix le ferme.
