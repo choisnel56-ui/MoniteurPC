@@ -1,10 +1,51 @@
 # Moniteur PC
 
-Widget de bureau pour Windows qui affiche en direct l'état du PC : températures, puissance, utilisation et fréquences du processeur et de la carte graphique, mémoire vive et ventilateurs. Il propose aussi quelques outils pratiques pour le jeu.
+Widget de bureau qui affiche en direct l'état du PC : températures, puissance, utilisation et fréquences du processeur et de la carte graphique, mémoire vive et ventilateurs. Il existe en deux versions, **Windows** et **Linux**, avec le même aspect.
 
-![Moniteur PC](docs/screenshots/moniteurpc.png)
+## Télécharger
+
+| | 🪟 **Windows** | 🐧 **Linux** |
+|---|---|---|
+| Systèmes | Windows 10 et 11, 64 bits | Debian, Ubuntu, Linux Mint, Fedora… (64 bits) |
+| Téléchargement | [**Installateur `.exe`**](https://github.com/choisnel56-ui/MoniteurPC/releases/latest) | [**Paquet `.deb` ou archive `.tar.gz`**](https://github.com/choisnel56-ui/MoniteurPC-Linux/releases/latest) |
+| Code source | ce dépôt | [MoniteurPC-Linux](https://github.com/choisnel56-ui/MoniteurPC-Linux) |
+| Installation et détails | [voir plus bas](#version-windows) | [README de la version Linux](https://github.com/choisnel56-ui/MoniteurPC-Linux#installation) |
+
+Chaque version contient sa propre version de .NET : il n'y a rien d'autre à installer.
+
+<table>
+<tr>
+<td align="center"><img src="docs/screenshots/moniteurpc.png" alt="Moniteur PC sous Windows" height="420"><br><em>Windows</em></td>
+<td align="center"><img src="https://raw.githubusercontent.com/choisnel56-ui/MoniteurPC-Linux/main/docs/screenshots/moniteurpc-linux.png" alt="Moniteur PC sous Linux" height="420"><br><em>Linux (dans une machine virtuelle, d'où les tirets)</em></td>
+</tr>
+</table>
 
 ## Fonctions
+
+| Fonction | Windows | Linux |
+|---|:---:|:---:|
+| Processeur : température, puissance, utilisation, fréquence | ✅ | ✅ |
+| Utilisation de chaque cœur du processeur | — | ✅ |
+| Carte graphique NVIDIA : température, puissance, utilisation, fréquence, mémoire vidéo, ventilateur | ✅ | ✅ |
+| Carte graphique AMD | ✅ | ✅ |
+| Mémoire vive | ✅ | ✅ |
+| Fréquence de la mémoire comparée au profil XMP, barrettes, latence | ✅ | — |
+| Disques et réseau : espace, lecture, écriture, débit | — | ✅ |
+| Ventilateurs | ✅ | ✅ |
+| Consommation totale processeur + carte graphique | ✅ | ✅ |
+| Couleurs selon la température | ✅ | ✅ |
+| Réglage du ventilateur de la carte graphique | ✅ | — |
+| Libérer la mémoire | ✅ | — |
+| Boost jeu | ✅ | — |
+| Compteur d'images par seconde (FPS) en jeu | ✅ | — ([MangoHud](https://github.com/flightlessmango/MangoHud) le fait très bien) |
+
+Couleurs selon la température : rouge = normal, ambre = chaud, blanc = trop chaud.
+
+---
+
+## Version Windows
+
+### Fonctions en détail
 
 - **Processeur** : température, puissance (W), utilisation, fréquence maximale.
 - **Carte graphique** : température et point chaud, puissance, utilisation, fréquence, mémoire vidéo, ventilateur.
@@ -14,18 +55,17 @@ Widget de bureau pour Windows qui affiche en direct l'état du PC : température
 - **Boost jeu** : donne la priorité au jeu en cours et met en retrait les programmes d'arrière-plan courants. Tout est rétabli à l'arrêt du Boost.
 - **Petit widget en jeu** : images par seconde (FPS) et consommation du PC. Les FPS sont lus à partir des événements de Windows (ETW), comme le fait PresentMon : rien n'est injecté dans le jeu, donc pas de risque avec les anti-triche.
 - **Consommation totale** du processeur et de la carte graphique.
-- Couleurs selon la température : rouge = normal, ambre = chaud, blanc = trop chaud.
 
-## Prérequis
+### Prérequis
 
 - Windows 10 ou 11, 64 bits.
 - Droits administrateur : ils sont nécessaires pour lire les capteurs, compter les FPS et libérer la mémoire.
 - Le pilote **PawnIO** pour la température et la puissance du processeur. L'installateur propose de l'installer. PawnIO est un programme séparé, sous licence GPL : voir [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 - Puissance des cartes NVIDIA : elle est lue directement dans le pilote (`nvml.dll`) quand les capteurs ne la donnent pas.
 
-## Installation
+### Installation
 
-1. Téléchargez `MoniteurPC-Setup-x.y.z.exe` dans la page **Releases** du dépôt.
+1. Téléchargez `MoniteurPC-Setup-x.y.z.exe` dans la page [**Releases**](https://github.com/choisnel56-ui/MoniteurPC/releases/latest).
 2. Vérifiez si vous le souhaitez son empreinte SHA-256, indiquée dans la release :
    ```powershell
    Get-FileHash .\MoniteurPC-Setup-1.0.1.exe -Algorithm SHA256
@@ -35,11 +75,11 @@ Widget de bureau pour Windows qui affiche en direct l'état du PC : température
    - démarrage automatique avec Windows (une tâche planifiée qui lance le widget avec les droits administrateur, sans demande d'autorisation à chaque fois) ;
    - installation du pilote PawnIO.
 
-L'installateur contient sa propre version de .NET : il n'y a rien d'autre à installer. Il n'est pas signé numériquement, donc Windows SmartScreen peut afficher un avertissement au premier lancement.
+L'installateur n'est pas signé numériquement, donc Windows SmartScreen peut afficher un avertissement au premier lancement.
 
 ![Options de l'installateur](docs/screenshots/installation/options.png)
 
-## Utilisation
+### Utilisation
 
 - Le widget reste sur le Bureau. L'épingle le garde au premier plan, le tiret le réduit et la croix le ferme.
 - **Boost jeu** : à activer pendant une partie, puis à désactiver pour tout remettre comme avant.
@@ -55,7 +95,7 @@ Options en ligne de commande, pour le diagnostic :
 | `MoniteurPC.exe --fpstest <fichier>` | Mesure les FPS pendant 8 s, puis quitte. |
 | `MoniteurPC.exe --fantest <fichier>` | Force le ventilateur de la carte graphique à 70 % pendant 8 s, mesure, puis rend la main au pilote. |
 
-## Compiler depuis les sources
+### Compiler depuis les sources
 
 Prérequis : le [SDK .NET 10](https://dotnet.microsoft.com/download).
 
@@ -67,13 +107,25 @@ L'installateur se construit avec [Inno Setup](https://jrsoftware.org/isinfo.php)
 - l'application publiée dans `installer/app/` ;
 - `PawnIO_setup.exe` dans `installer/redist/`.
 
-## Technologies
+### Technologies
 
 - C# / WPF, .NET 10
 - [LibreHardwareMonitorLib](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor) pour les capteurs
 - [Microsoft.Diagnostics.Tracing.TraceEvent](https://www.nuget.org/packages/Microsoft.Diagnostics.Tracing.TraceEvent) pour les FPS (ETW)
 - Inno Setup pour l'installateur
 
+---
+
+## Version Linux
+
+Le code, l'installation (paquet `.deb` ou archive `.tar.gz`), l'autorisation de lecture de la puissance du processeur (RAPL) et la compilation sont décrits dans le dépôt [**MoniteurPC-Linux**](https://github.com/choisnel56-ui/MoniteurPC-Linux).
+
+Installation rapide sous Debian ou Ubuntu, après avoir téléchargé le paquet dans les [Releases](https://github.com/choisnel56-ui/MoniteurPC-Linux/releases/latest) :
+
+```bash
+sudo apt install ./moniteurpc_1.0.1_amd64.deb
+```
+
 ## Licence
 
-Distribué sous licence [MIT](LICENSE) : vous pouvez utiliser, copier, modifier et redistribuer ce code librement, à condition de conserver la mention de copyright et le texte de la licence. Le logiciel est fourni « tel quel », sans garantie.
+Les deux versions sont distribuées sous licence [MIT](LICENSE) : vous pouvez utiliser, copier, modifier et redistribuer ce code librement, à condition de conserver la mention de copyright et le texte de la licence. Le logiciel est fourni « tel quel », sans garantie.
