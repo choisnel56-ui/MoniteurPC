@@ -205,6 +205,19 @@ public partial class MainWindow : Window
 
     // ---------- Interactions ----------
 
+    // ---------- Largeur réglable : poignée sur le bord droit ----------
+
+    private const double MinWidgetWidth = 260, MaxWidgetWidth = 480;
+
+    private void OnWidthDrag(object sender, System.Windows.Controls.Primitives.DragDeltaEventArgs e) =>
+        Width = Math.Clamp(Width + e.HorizontalChange, MinWidgetWidth, MaxWidgetWidth);
+
+    private void OnWidthDragDone(object sender, System.Windows.Controls.Primitives.DragCompletedEventArgs e)
+    {
+        _settings.Width = Math.Round(Width);
+        SaveSettings();
+    }
+
     private void OnDrag(object sender, MouseButtonEventArgs e)
     {
         if (e.ButtonState == MouseButtonState.Pressed)
@@ -442,6 +455,7 @@ public partial class MainWindow : Window
         public double? Top { get; set; }
         public bool Topmost { get; set; } = true;
         public double Opacity { get; set; } = 1.0;
+        public double? Width { get; set; }
         public bool GameOverlay { get; set; } = true;
         public double? OverlayLeft { get; set; }
         public double? OverlayTop { get; set; }
@@ -458,6 +472,7 @@ public partial class MainWindow : Window
 
         Topmost = _settings.Topmost;
         Opacity = Math.Clamp(_settings.Opacity, 0.3, 1.0);
+        if (_settings.Width is double w && w >= MinWidgetWidth && w <= MaxWidgetWidth) Width = w;
         ApplyTopmostVisual();
         MenuStartup.IsChecked = StartupEnabled();
         MenuGameOverlay.IsChecked = _settings.GameOverlay;

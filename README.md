@@ -34,6 +34,7 @@ Chaque version contient sa propre version de .NET : il n'y a rien d'autre à ins
 | Ventilateurs | ✅ | ✅ |
 | Consommation totale processeur + carte graphique | ✅ | ✅ |
 | Couleurs selon la température | ✅ | ✅ |
+| Largeur réglable en tirant le bord droit, largeur retenue | ✅ | ✅ |
 | Réglage du ventilateur de la carte graphique | ✅ | — |
 | Libérer la mémoire | ✅ | — |
 | Boost jeu | ✅ | — |
@@ -68,7 +69,7 @@ Couleurs selon la température : rouge = normal, ambre = chaud, blanc = trop cha
 1. Téléchargez `MoniteurPC-Setup-x.y.z.exe` dans la page [**Releases**](https://github.com/choisnel56-ui/MoniteurPC/releases/latest).
 2. Vérifiez si vous le souhaitez son empreinte SHA-256, indiquée dans la release :
    ```powershell
-   Get-FileHash .\MoniteurPC-Setup-1.0.1.exe -Algorithm SHA256
+   Get-FileHash .\MoniteurPC-Setup-1.1.0.exe -Algorithm SHA256
    ```
 3. Lancez l'installateur. Options proposées :
    - raccourci sur le Bureau ;
@@ -123,7 +124,7 @@ Le code, l'installation (paquet `.deb` ou archive `.tar.gz`), l'autorisation de 
 Installation rapide sous Debian ou Ubuntu, après avoir téléchargé le paquet dans les [Releases](https://github.com/choisnel56-ui/MoniteurPC-Linux/releases/latest) :
 
 ```bash
-sudo apt install ./moniteurpc_1.0.1_amd64.deb
+sudo apt install ./moniteurpc_1.1.0_amd64.deb
 ```
 
 ## Licence
